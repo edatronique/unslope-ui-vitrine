@@ -2,7 +2,7 @@
 
 Les refontes faites avec **unslope-ui**, une skill Claude qui reprend les interfaces générées par une IA, et les remarques de ceux qui les essaient.
 
-**[Ouvrir la vitrine](https://edatronique.github.io/unslope-ui-vitrine/)** : gommez l'ancienne interface, essayez la nouvelle, touchez « Commenter » et entourez ce qui vous gêne ou vous plaît. Le bouton « Envoyer » ouvre ici un ticket déjà rempli.
+**[Ouvrir la vitrine](https://edatronique.github.io/unslope-ui-vitrine/)** : gommez l'ancienne interface, essayez la nouvelle, revenez à l'écran d'avant quand vous voulez, touchez « Commenter » et entourez ce qui vous gêne ou vous plaît. Le bouton « Envoyer » ouvre ici un ticket déjà rempli.
 
 ## Laisser une remarque
 
