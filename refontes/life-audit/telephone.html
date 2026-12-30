@@ -293,7 +293,7 @@ const SYM={XOF:'F CFA',XAF:'F CFA',EUR:'€',USD:'$',GBP:'£',CAD:'CA$',MAD:'MAD
 
 /* Messages */
 let minuterie;function msg(t,a,f){const m=$('#msg');m.innerHTML=`<span>${h(t)}</span>${a?`<button>${h(a)}</button>`:''}`;m.classList.add('on');clearTimeout(minuterie);const fin=()=>m.classList.remove('on');minuterie=setTimeout(fin,a?12000:5000);if(a)$('button',m).onclick=()=>{fin();f()}}
-async function fichier(n,b){if(window.claude?.use){const d=await claude.use('downloads');try{if(!d)throw 0;await d.save({filename:n,data:b});return true}catch{msg(T('Le fichier n\'a pas été enregistré. Rien n\'a changé.','The file was not saved. Nothing changed.'));return false}}
+async function fichier(n,b){if(window.horsClaude?.use){const d=await claude.use('downloads');try{if(!d)throw 0;await d.save({filename:n,data:b});return true}catch{msg(T('Le fichier n\'a pas été enregistré. Rien n\'a changé.','The file was not saved. Nothing changed.'));return false}}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);return true}
 
 /* La roue à l'écran */
@@ -557,7 +557,7 @@ document.addEventListener('input',e=>{if(e.target.matches('.niveau')){poserTel(+
 if(window.visualViewport){const k=()=>document.documentElement.style.setProperty('--clavier',Math.max(0,Math.round(innerHeight-visualViewport.height-visualViewport.offsetTop))+'px');visualViewport.addEventListener('resize',k);visualViewport.addEventListener('scroll',k)}
 for(const m of [TEL,COUCHE])m.addEventListener('change',()=>{U.loin=false;U.tour=-U.i*360/act().length;rendre()});addEventListener('resize',()=>{if($('.tronc')&&PRE){poseBois(geo(),U.tour,false);majTronc();dessineTronc(PRE)}});
 
-const demarre=d=>{if(d?.S){S=d.S;Object.assign(U,d.U)}route();document.fonts?.ready.then(()=>{majToile();PRE&&dessine(PRE)})},chaud=window.claude?.hot;
+const demarre=d=>{if(d?.S){S=d.S;Object.assign(U,d.U)}route();document.fonts?.ready.then(()=>{majToile();PRE&&dessine(PRE)})},chaud=window.horsClaude?.hot;
 chaud?.snapshot?.(()=>({S,U:{lang:U.lang,i:U.i,onglet:U.onglet}}));chaud?.ready?chaud.ready(demarre):demarre(chaud?.data);
 
 </script></body></html>
