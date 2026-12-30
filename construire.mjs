@@ -11,7 +11,7 @@ for (const id of readdirSync(F)) {
   if (!/^[a-z0-9-]+$/.test(id) || manque.length) throw new Error(`refontes/${id} : ${manque.length ? 'il manque ' + manque.join(', ') : 'nom de dossier en minuscules, chiffres et tirets'}`);
   if (x.accord !== true) { console.log(`${id} : pas d'accord noté, laissée de côté.`); continue; }
   cpSync(d, join(S, 'refontes', id), { recursive: true, filter: s => !s.endsWith('fiche.json') }); const u = n => existsSync(join(d, n)) ? `refontes/${id}/${n}` : undefined, images = {};
-  const vues = x.vues.map(v => { const c = v.cle; for (const n of [`${c}.html`, `${c}-apres.jpg`]) if (!u(n)) throw new Error(`refontes/${id} : ${n} est absent`); images[c] = [u(`${c}-avant.jpg`) || u(`${c}-apres.jpg`), u(`${c}-apres.jpg`), u(`${c}-avant-p.jpg`), u(`${c}-apres-p.jpg`), u(`${c}-avant-page.jpg`)]; return { nom: v.nom, cle: c, taille: v.taille, page: u(`${c}.html`), avant: u(`${c}-avant.html`) }; });
+  const vues = x.vues.map(v => { const c = v.cle; for (const n of [`${c}.html`, `${c}-apres.jpg`]) if (!u(n)) throw new Error(`refontes/${id} : ${n} est absent`); images[c] = [u(`${c}-avant.jpg`) || u(`${c}-apres.jpg`), u(`${c}-apres.jpg`), u(`${c}-avant-p.jpg`), u(`${c}-apres-p.jpg`), u(`${c}-avant-page.jpg`)]; return { nom: v.nom, cle: c, taille: v.taille, page: u(`${c}.html`), avant: u('avant.html') }; });
   R.push({ id, nom: x.nom, quoi: x.quoi, note: x.note, credit: x.credit, date: x.date, images, vues });
 }
 R.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
