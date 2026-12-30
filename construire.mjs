@@ -12,9 +12,11 @@ for (const id of readdirSync(F)) {
   if (x.accord !== true) { console.log(`${id} : pas d'accord noté, laissée de côté.`); continue; }
   cpSync(d, join(S, 'refontes', id), { recursive: true, filter: s => !s.endsWith('fiche.json') }); const u = n => existsSync(join(d, n)) ? `refontes/${id}/${n}` : undefined, images = {};
   const vues = x.vues.map(v => { const c = v.cle; for (const n of [`${c}.html`, `${c}-apres.jpg`]) if (!u(n)) throw new Error(`refontes/${id} : ${n} est absent`); images[c] = [u(`${c}-avant.jpg`) || u(`${c}-apres.jpg`), u(`${c}-apres.jpg`), u(`${c}-avant-p.jpg`), u(`${c}-apres-p.jpg`), u(`${c}-avant-page.jpg`)]; return { nom: v.nom, cle: c, taille: v.taille, page: u(`${c}.html`), avant: u('avant.html') }; });
-  R.push({ id, nom: x.nom, quoi: x.quoi, note: x.note, credit: x.credit, date: x.date, images, vues });
+  R.push({ id, nom: x.nom, quoi: x.quoi, note: x.note, credit: x.credit, date: x.date, pages: x.pages, ancienne: x.ancienne, images, vues });
 }
 R.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 cpSync(join(D, 'lecons'), join(S, 'lecons'), { recursive: true }); copyFileSync(join(D, 'police.woff2'), join(S, 'police.woff2'));
-writeFileSync(join(S, 'index.html'), readFileSync(join(D, 'site.html'), 'utf8').replace('/*REFONTES*/[]', () => js(R)).replace('/*LECONS*/[]', () => js(lire(join(D, 'lecons.json')))).replace('/*DEPOT*/', 'https://github.com/edatronique/unslope-ui-vitrine'));
+const page = readFileSync(join(D, 'site.html'), 'utf8').replace('/*REFONTES*/[]', () => js(R)).replace('/*LECONS*/[]', () => js(lire(join(D, 'lecons.json')))).replace('/*DEPOT*/', 'https://github.com/edatronique/unslope-ui-vitrine');
+new Function(page.match(/<script>([\s\S]*)<\/script>/)[1]); // une faute de frappe arrête tout ici, avant que le site ne parte
+writeFileSync(join(S, 'index.html'), page);
 console.log(`${R.length} refonte(s) dans ${S} : ${R.map(r => r.nom).join(', ')}`);

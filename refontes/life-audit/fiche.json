@@ -3,7 +3,47 @@
   "quoi": "Un bilan de fin d'année : on note huit domaines de sa vie sur une roue dessinée comme les cernes d'un arbre.",
   "date": "2026-12-30T12:49",
   "note": "Réponses d'exemple.",
-  "credit": "Application de Russel Atebede, tous droits réservés. Polices Cormorant Garamond et Plus Jakarta Sans, licence OFL.",
+  "pages": [
+    [
+      "roue",
+      "roue"
+    ],
+    [
+      "energie",
+      "energie"
+    ],
+    [
+      "cap",
+      "projection"
+    ],
+    [
+      "bilan",
+      "bilan"
+    ],
+    [
+      "vision",
+      "vision"
+    ],
+    [
+      "cap",
+      "saisons"
+    ],
+    [
+      "roue",
+      "seuil"
+    ]
+  ],
+  "ancienne": {
+    "attendre": "header nav",
+    "passer": [
+      "energie",
+      "projection",
+      "saisons",
+      "bilan"
+    ],
+    "nuit": "Clair-obscur"
+  },
+  "credit": "Life_Audit, conçu et développé par Russel Atebede, tous droits réservés, montré avec son accord. Polices Cormorant Garamond, Plus Jakarta Sans et JetBrains Mono (SIL OFL 1.1), icônes Lucide (ISC).",
   "vues": [
     {
       "nom": "Ordinateur",

@@ -24,9 +24,11 @@ Rien d'autre à modifier : ni la page, ni une liste.
 
 | Fichier | Rôle |
 |---|---|
-| `refontes/<nom>/` | Une refonte : `fiche.json`, les maquettes, les images avant et après |
+| `refontes/<nom>/` | Une refonte : `fiche.json`, les maquettes, les images avant et après, et parfois `avant.html`, l'application d'origine |
 | `site.html` | La page |
 | `lecons.json`, `lecons/` | Les remarques qui ont changé la skill |
 | `construire.mjs` | Assemble le site. GitHub le lance à chaque fusion |
 
 Photos de la cave d'après Marie-Lan Taÿ Pamart, Wikimedia Commons, CC BY 4.0. Police Libre Franklin, licence OFL (`police-licence.txt`).
+
+Life_Audit, conçu et développé par Russel Atebede, tous droits réservés, montré avec son accord. Polices Cormorant Garamond, Plus Jakarta Sans et JetBrains Mono (SIL OFL 1.1), icônes Lucide (ISC).
