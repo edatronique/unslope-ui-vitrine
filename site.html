@@ -91,9 +91,10 @@ function scene(r){
   const G=gomme(t,h),T=toile(h,{suivre(q){$('haut').style.setProperty('--p',q);$('haut').style.setProperty('--a',104-14*q+'deg')},change(net){tout.textContent=net?"Remettre l'ancienne":'Tout gommer';if(net)arreter()}});let bouge=null,arreter=()=>{};T.img.alt=`${r.nom}, après la refonte`;
   const large=()=>petit.matches?.2:.115,passer=(a,b)=>{T.gommer(a,b,large());const x=b.x*h.offsetWidth,y=b.y*h.offsetHeight,dx=(b.x-a.x)*h.offsetWidth;if(Math.abs(dx)+Math.abs(b.y-a.y)*h.offsetHeight>4)G.miettes(x,y);if(!T.net())G.placer(x,y,dx);else G.poser()};
   const lieu=e=>{const q=h.getBoundingClientRect();return{x:(e.clientX-q.left)/q.width,y:(e.clientY-q.top)/q.height}};
-  h.onpointerdown=e=>{if(T.net())return;arreter();bouge=lieu(e);passer(bouge,bouge);try{h.setPointerCapture(e.pointerId)}catch{}};
-  h.onpointermove=e=>{if(T.net()||e.pointerType!=='mouse'&&!bouge)return;const q=lieu(e);if(!bouge){arreter();bouge=q;G.placer(q.x*h.offsetWidth,q.y*h.offsetHeight);return}passer(bouge,q);bouge=q};
-  h.onpointerup=h.onpointercancel=e=>{if(e.pointerType!=='mouse')bouge=null};h.onpointerleave=()=>bouge=null;h.onclick=()=>{if(T.net())voir(r.id)};
+  /* au doigt, on attend de savoir : vers le haut ou le bas, la page défile et rien n'est gommé */
+  h.onpointerdown=e=>{if(T.net())return;bouge=lieu(e);if(e.pointerType==='mouse'){arreter();passer(bouge,bouge)}else bouge.pose=1;try{h.setPointerCapture(e.pointerId)}catch{}};
+  h.onpointermove=e=>{if(T.net()||e.pointerType!=='mouse'&&!bouge)return;const q=lieu(e);if(!bouge){arreter();bouge=q;G.placer(q.x*h.offsetWidth,q.y*h.offsetHeight);return}if(bouge.pose){const dx=Math.abs(q.x-bouge.x)*h.offsetWidth,dy=Math.abs(q.y-bouge.y)*h.offsetHeight;if(dx<6||dx<dy)return;arreter()}passer(bouge,q);bouge=q};
+  h.onpointercancel=e=>{if(e.pointerType!=='mouse')bouge=null};h.onpointerup=e=>{if(e.pointerType==='mouse')return;if(bouge?.pose){arreter();passer(bouge,bouge)}bouge=null};h.onpointerleave=()=>bouge=null;h.onclick=()=>{if(T.net())voir(r.id)};
   tout.onclick=()=>{if(T.net()){T.remettre();G.poser()}else{T.fini();G.poser()}};ouvrir.onclick=()=>voir(r.id);
   const charger=async()=>{arreter();const i=images(r);await T.charger(i.avant,i.apres);arreter=seul([[.1,.34],[.5,.2],[.16,.52],[.62,.36],[.3,.7],[.7,.56]].map(([x,y])=>({x,y})),1700,passer)};petit.addEventListener('change',charger);charger();
   $('haut').append(t);$('scenes').append(el('div',{className:'large sous'},el('div',{},el('h2',{textContent:r.nom}),el('p',{textContent:[r.quoi,r.note].filter(Boolean).join(' ')})),el('div',{className:'actes'},ouvrir,tout)))}
