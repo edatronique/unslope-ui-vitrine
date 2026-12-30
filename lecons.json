@@ -1,0 +1,5 @@
+[
+  { "mots": "Ça ne correspond pas vraiment aux étagères réelles.", "avant": "etageres-avant.webp", "apres": "etageres-apres.webp", "cercle": [80, 4, 24, 96], "alt": ["Deux colonnes de travées de part et d'autre de l'écran", "Le rang vu de face, huit travées debout côte à côte"], "appris": "Un lieu dessiné garde sa forme réelle. La skill part de ce qu'on a sous les yeux, pas de la place qui reste." },
+  { "mots": "Ça donne un rendu étrange de déformation.", "avant": "forme-avant.webp", "apres": "forme-apres.webp", "cercle": [68, 23, 31, 64], "alt": ["Des meules écrasées sur les côtés", "Les mêmes meules, à leurs proportions"], "appris": "La skill mesure chaque image, à l'arrêt et pendant les mouvements, et refuse celles qui sont étirées." },
+  { "mots": "Je ne peux pas slider.", "avant": "glisser-avant.webp", "apres": "glisser-apres.mp4", "cercle": [1, 21, 98, 44], "alt": ["Le rang d'étagères, qui ne répondait pas au doigt", "Le doigt glisse sur les étagères et la lumière le suit"], "appris": "La skill pose un vrai doigt sur chaque rang dessiné et le fait glisser. S'il ne se passe rien, elle le signale." }
+]
