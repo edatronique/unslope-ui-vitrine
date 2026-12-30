@@ -1,0 +1,20 @@
+{
+  "nom": "Life_Audit",
+  "quoi": "Un bilan de fin d'année : on note huit domaines de sa vie sur une roue dessinée comme les cernes d'un arbre.",
+  "date": "2026-12-30T12:49",
+  "note": "Réponses d'exemple.",
+  "credit": "Application de Russel Atebede, tous droits réservés. Polices Cormorant Garamond et Plus Jakarta Sans, licence OFL.",
+  "vues": [
+    {
+      "nom": "Ordinateur",
+      "cle": "ordinateur",
+      "taille": "1440x900"
+    },
+    {
+      "nom": "Téléphone",
+      "cle": "telephone",
+      "taille": "390x664"
+    }
+  ],
+  "accord": true
+}
