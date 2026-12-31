@@ -20,7 +20,7 @@ Réservé aux collaborateurs d'unslope-ui. **Tout ce qui arrive ici est public**
 
 Rien d'autre à modifier : ni la page, ni une liste.
 
-Dans `fiche.json`, `mieux` est facultatif : une phrase sur ce que la refonte a changé. Elle s'affiche sur la fiche.
+Dans `fiche.json`, `mieux` est facultatif : une phrase sur ce que la refonte a changé. Elle s'affiche sur la fiche. `enFin` garde une refonte en dernier, quelle que soit sa date : c'est le cas de la vitrine elle-même, pour qu'on n'arrive pas sur un site dans un site.
 
 ## Ce qu'il y a dedans
 
