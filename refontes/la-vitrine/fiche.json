@@ -1,0 +1,21 @@
+{
+  "nom": "La vitrine",
+  "quoi": "Le site où vous êtes : on regarde les refontes, on les essaie, on les commente.",
+  "date": "2026-12-31T08:26",
+  "enFin": true,
+  "note": "Vous y retrouvez Life_Audit et la cave.",
+  "mieux": "Cinq écrans à faire défiler deviennent un seul, qu'on feuillette.",
+  "vues": [
+    {
+      "nom": "Ordinateur",
+      "cle": "ordinateur",
+      "taille": "1440x900"
+    },
+    {
+      "nom": "Téléphone",
+      "cle": "telephone",
+      "taille": "390x664"
+    }
+  ],
+  "accord": true
+}
